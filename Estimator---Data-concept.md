@@ -17,3 +17,13 @@ def myfunc(X):
     """
     return X
 ```
+
+
+```
+Data ---> mean     ---> +--------+
+  |                     |        |
+  +-----> sparsify ---> | Covars | ---> Eigenvalue solver ---> Transformer
+  |                     |        |
+  +-------------------> +--------+
+```
+
