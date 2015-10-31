@@ -8,3 +8,5 @@ Types of estimators
 Estimator logic
 ---------------
 TICA two-pass algorithm
+
+[[images/flowchart_TICA1.pdf]]
