@@ -1,5 +1,4 @@
-Types of data readers
----------------------
+###Types of data readers
 We can consider different types of Readers for mass data:
 
 1. *Streamed*: Data are read fully from beginning to end. 
@@ -9,8 +8,7 @@ We can consider different types of Readers for mass data:
 Currently we have implemented 1. and all algorithms (TICA etc) operate on streamed data. This is inconvenient with algorithms that require many passes through the data (k-means), and with algorithms that only work with a fraction of the data at a time (mini-batch k-means). We currently have only workarounds for these cases: 2. can be emulated by generating an ordered list and skipping/streaming through files in order to collect only the requested coordinates into memory. 3. can only be realized if we can fit the data in memory (as done in k-means).
 In order to implement 2. and 3. efficiently we need file types / storage strategies that support some sort of indexing. For example, xtc files are especially bad for random access, but we could create an index when opening the file first and then saving an index file for future access.
 
-Types of estimators
--------------------
+###Types of estimators
 Correspondingly, we have different times of estimators, in terms of how they need their data:
 * Single dataset in memory; one-shot estimation: ```estimate(X)```
 * Large dataset that needs to be fed in batches: ```add_data(X, **params)```, conclude by executing the estimation.
@@ -81,6 +79,33 @@ Data <--- Reader <--- HL-Est               Data ===> Reader ===> HL-Est
 2. Define High-level Estimator interface
 3. Define Low-level Estimator interfaces
 
+### High-level Estimator interfaces
+The current Estimator interface follows the sklearn concept, and is defined by:
+```python
+class Estimator:
+    def __init__(self, *params, **params):
+    """
+    All estimation parameters must be defined in this argument list.
+    """
+
+    def set_params(**params):
+    """ sets the estimation parameters as given. """
+
+    def get_params(**params):
+    """ gets the estimation parameters dictionary. """
+
+    def estimate(self, X, **params)
+    """
+    Runs estimation with data set X. Estimation parameters set in __init__ can be overridden here.
+    This function will set the parameters accordingly, and then call _estimate(X).
+    For compatibility with sklearn, Estimator also has a fit(X) function that will call to estimate(X).
+    """
+
+    def _estimate(self, X) 
+    """ conducts the estimation. Override this method to implement estimator. """
+```
+
+### Low-level Estimator interfaces
 
 ```python
 def myfunc(X):
