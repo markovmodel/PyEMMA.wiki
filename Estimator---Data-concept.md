@@ -21,13 +21,22 @@ Ideally, we would have a match between Reader and Estimator.
 
 Push versus pull
 ----------------
-*1) Push into estimators*
+**1) Push data into estimators** When streaming data, we can push the data into the estimator. In this case the streamed reader has reference to the data and to the attached estimators. 
+*Advantages:*
+* We can attach multiple estimators and feed every chunk of data read to all of them. 
+* This way, estimators that can run in parallel (e.g. computation of a mean and the sparse features in a PCA/TICA estimation) can be fed.
+*Problems:*
+* Data exchange needs to be triggered by the streamed reader. The streamed reader needs to *ask* the Estimators if they are finished, or if they need e.g. more passes.
+* This approach only works for streaming, but not with random / ordered access.
 
 ```
-Data <--- Streamer ---> Estimator 1
-               |
-               +------> Estimator 2
+Dependencies:                              Data flow:
+Data <--- Streamer ---> Estimator 1        Data ---> Streamer ---> Estimator 1
+               |                                         |
+               +------> Estimator 2                      +------> Estimator 2
 ```
+
+**2) Estimator pulls the data**
 
 TICA two-pass algorithm
 
