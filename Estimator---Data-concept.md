@@ -21,6 +21,14 @@ Ideally, we would have a match between Reader and Estimator.
 
 Push versus pull
 ----------------
+*1) Push into estimators*
+
+```
+Data <--- Streamer ---> Estimator 1
+               |
+               +------> Estimator 2
+```
+
 TICA two-pass algorithm
 
 ```python
