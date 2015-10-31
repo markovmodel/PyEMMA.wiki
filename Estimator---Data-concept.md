@@ -172,11 +172,4 @@ Data ----------> centers     ---> Discretizer
                  assignments             
 ```
 
-**5) oASIS TICA**
-```
-      column selection
-Data ----------> means     ---> Eigenvalue solver ---> Transformer
-                 covars
-```
-
 
