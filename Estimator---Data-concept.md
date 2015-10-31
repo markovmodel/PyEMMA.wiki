@@ -1,3 +1,8 @@
+Types of data input
+-------------------
+* Streamed
+* Random access
+
 Types of estimators
 -------------------
 * Single dataset in memory; one-shot estimation: ```estimate(X)```
@@ -8,8 +13,6 @@ Types of estimators
 Estimator logic
 ---------------
 TICA two-pass algorithm
-
-[[images/flowchart_TICA1.pdf]]
 
 ```python
 def myfunc(X):
