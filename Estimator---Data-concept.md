@@ -84,26 +84,26 @@ The current Estimator interface follows the sklearn concept, and is defined by:
 ```python
 class Estimator:
     def __init__(self, *params, **params):
-    """
-    All estimation parameters must be defined in this argument list.
-    """
+        """
+        All estimation parameters must be defined in this argument list.
+        """
 
     def set_params(**params):
-    """ sets the estimation parameters as given. """
+        """ sets the estimation parameters as given. """
 
     def get_params(**params):
-    """ gets the estimation parameters dictionary. """
+        """ gets the estimation parameters dictionary. """
 
     def estimate(self, X, **params):
-    """
-    Runs estimation with data set X. Estimation parameters set in __init__ can be
-    overridden here. This function will set the parameters accordingly, and then 
-    call _estimate(X). For compatibility with sklearn, Estimator also has a fit(X) 
-    function that will call to estimate(X).
-    """
+        """
+        Runs estimation with data set X. Estimation parameters set in __init__ can be
+        overridden here. This function will set the parameters accordingly, and then 
+        call _estimate(X). For compatibility with sklearn, Estimator also has a fit(X) 
+        function that will call to estimate(X).
+        """
 
     def _estimate(self, X):
-    """ conducts the estimation. Override this method to implement estimator. """
+        """ conducts the estimation. Override this method to implement estimator. """
 ```
 If X can be a reference to a Reader object, we can probably keep this design. 
 Differences in handling the data (streaming vs random access) would then be handled
@@ -111,9 +111,46 @@ inside ```_estimate```.
 
 ### Low-level Estimator interfaces
 
+**1) single-shot estimators (e.g. MSMs)** 
+see Estimation scheme above. But we already have that. Here, low-level is equal to high-level. We don't need two levels.
+
+**2) updated estimators (e.g. PCA, TICA) **
+```python
+class CovarianceEstimator
+    mean """ mean vector """
+    cov """ covariance matrix """
+    covtau """ time-lagged covariance matrix """
+
+    def __init__(self, lag=0):
+        """
+        lag : int, default=0
+            if lag > 0, will compute time-lagged covariances with given lag time.
+        """
+
+    def add_data(self, X, Y=None, weights=1, itraj=0, **params):
+        """ adds chunk X (Txn) to the running estimate of mean and covariances.
+        Parameters:
+        -----------
+        X : ndarray (T, n)
+            data chunk
+        Y : ndarray (T, n)
+            time-lagged data chunk. If given, time-lagged covariances will be computed
+        """
+```
+What's the advantage of having a low-level estimator here? We could still do this as a normal estimator with estimate(X), when X is a streamable reader.
 
 ### Examples
 
+**1) Two-pass TICA**
+```
+Data ---> mean     ---> +--------+
+  |                     |        |
+  |                     | Covars | ---> Eigenvalue solver ---> Transformer
+  |                     |        |
+  +-------------------> +--------+
+```
+
+**2) Sparse feature TICA**
 ```
 Data ---> mean     ---> +--------+
   |                     |        |
@@ -121,4 +158,25 @@ Data ---> mean     ---> +--------+
   |                     |        |
   +-------------------> +--------+
 ```
+
+**3) One-pass TICA**
+```
+Data ---> mean     ---> Eigenvalue solver ---> Transformer
+          covars             
+```
+
+**4) mini-batch k-means**
+```
+      N updates
+Data ----------> centers     ---> Discretizer
+                 assignments             
+```
+
+**5) oASIS TICA**
+```
+      column selection
+Data ----------> means     ---> Eigenvalue solver ---> Transformer
+                 covars
+```
+
 
