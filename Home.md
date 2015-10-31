@@ -1,1 +1,1 @@
-Welcome to the PyEMMA wiki!
+* [[Estimation Data types]]
