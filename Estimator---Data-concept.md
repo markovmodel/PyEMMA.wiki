@@ -19,8 +19,8 @@ Correspondingly, we have different times of estimators, in terms of how they nee
 
 Ideally, we would have a match between Reader and Estimator.
 
-Push versus pull
-----------------
+###Push versus pull
+
 **1) Push data into estimators** When streaming data, we can push the data into the estimator. In this case the streamed reader has reference to the data and to the attached estimators. 
 *Advantages:*
 * We can attach multiple estimators and feed every chunk of data read to all of them.  This way, estimators that can run in parallel (e.g. computation of a mean and the sparse features in a PCA/TICA estimation) can be fed.
@@ -64,14 +64,22 @@ Data <--- Reader <--- Estimator 1          Data ===> Reader ===> Estimator 1
 ```
 
 **4) Pull-push stage**
-Consider the following variant: an algorithm-specific Reader stage pulls the data and feeds it into sub-estimators
+Consider the following variant: an algorithm-specific High-level estimator stage pulls the data from a Reader and feeds it into sub-estimators
 ```
 Dependencies:                              Data flow (usually in chunks):
-Data <--- Reader                           Data ===> Reader
-          |    |                                pull |    |
-          |    |                                     V    V
-      Est. 1  Est. 2                             Est. 1  Est. 2
+Data <--- Reader <--- HL-Est               Data ===> Reader ===> HL-Est
+                      |    |                    pull        pull |feed|
+                      |    |                                     V    V
+                  Est. 1  Est. 2                             Est. 1  Est. 2
 ```
+*Advantages:*
+* Any access type (streamed, ordered, random) can be realized when corresponding Readers are available
+* Multiple parallel sub-estimators can be fed. Sub-estimators are grouped and organized by high-level Estimator 
+
+### TODOs
+1. Define Reader interface
+2. Define High-level Estimator interface
+3. Define Low-level Estimator interfaces
 
 
 ```python
