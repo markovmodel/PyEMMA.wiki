@@ -23,22 +23,56 @@ Push versus pull
 ----------------
 **1) Push data into estimators** When streaming data, we can push the data into the estimator. In this case the streamed reader has reference to the data and to the attached estimators. 
 *Advantages:*
-* We can attach multiple estimators and feed every chunk of data read to all of them. 
-* This way, estimators that can run in parallel (e.g. computation of a mean and the sparse features in a PCA/TICA estimation) can be fed.
+* We can attach multiple estimators and feed every chunk of data read to all of them.  This way, estimators that can run in parallel (e.g. computation of a mean and the sparse features in a PCA/TICA estimation) can be fed.
 *Problems:*
 * Data exchange needs to be triggered by the streamed reader. The streamed reader needs to *ask* the Estimators if they are finished, or if they need e.g. more passes.
 * This approach only works for streaming, but not with random / ordered access.
 
 ```
-Dependencies:                              Data flow:
-Data <--- Streamer ---> Estimator 1        Data ---> Streamer ---> Estimator 1
+Dependencies:                              Data flow (usually in chunks):
+Data <--- Streamer ---> Estimator 1        Data ===> Streamer ===> Estimator 1
                |                                         |
-               +------> Estimator 2                      +------> Estimator 2
+               +------> Estimator 2                      +=======> Estimator 2
 ```
 
-**2) Estimator pulls the data**
+**2) Observed Data Stream**
+We currently have the following variant of principle 1:
 
-TICA two-pass algorithm
+```
+Dependencies:                              Data flow (usually in chunks):
+Data <--- Streamer                         Data ===> Streamer 
+             |                                           |
+             V                                           V
+         Estimator                                   Estimator
+```
+
+Our Streamer class is the ```Transformer``` class which currently does both transformation and data stream processing (this should be separated). Stream-based Estimators such as TICA are subclasses to the ```Transformer```. They observe the data stream that is being pushed through their superclass and take the data in the way they need it. The data will be repeatedly streamed until the Estimators declares that it is finished.
+
+This approach is limited when data is requested in ordered access and cannot be used for random access. We have implemented ordered access with a workaround, but it may be possible to realize it in a cleaner way.
+
+**3) Estimator pulls the data**
+Only the estimator knows how it wants to consume the data. Based on this idea, we can design a pull scheme:
+*Advantages:*
+* Any access type (streamed, ordered, random) can be realized 
+*Problems:*
+* Multiple parallel estimators (e.g. mean and sparsification in TICA) cannot be realized. If we want to combine
+parallel estimation tasks, we have to combine multiple estimators into one, creating effectively one data consumer
+```
+Dependencies:                              Data flow (usually in chunks):
+Data <--- Reader <--- Estimator 1          Data ===> Reader ===> Estimator 1
+     read        pull                            X           X
+```
+
+**4) Pull-push stage**
+Consider the following variant: an algorithm-specific Reader stage pulls the data and feeds it into sub-estimators
+```
+Dependencies:                              Data flow (usually in chunks):
+Data <--- Reader                           Data ===> Reader
+          |    |                                pull |    |
+          |    |                                     V    V
+      Est. 1  Est. 2                             Est. 1  Est. 2
+```
+
 
 ```python
 def myfunc(X):
