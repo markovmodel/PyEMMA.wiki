@@ -10,3 +10,10 @@ Estimator logic
 TICA two-pass algorithm
 
 [[images/flowchart_TICA1.pdf]]
+
+```python
+def myfunc(X):
+    """ lala
+    """
+    return X
+```
