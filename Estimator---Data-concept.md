@@ -101,7 +101,7 @@ class Estimator:
     For compatibility with sklearn, Estimator also has a fit(X) function that will call to estimate(X).
     """
 
-    def _estimate(self, X) 
+    def _estimate(self, X):
     """ conducts the estimation. Override this method to implement estimator. """
 ```
 
