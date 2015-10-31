@@ -94,7 +94,7 @@ class Estimator:
     def get_params(**params):
     """ gets the estimation parameters dictionary. """
 
-    def estimate(self, X, **params)
+    def estimate(self, X, **params):
     """
     Runs estimation with data set X. Estimation parameters set in __init__ can be overridden here.
     This function will set the parameters accordingly, and then call _estimate(X).
