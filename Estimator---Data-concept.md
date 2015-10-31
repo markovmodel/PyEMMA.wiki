@@ -117,7 +117,7 @@ inside ```_estimate```.
 **1) single-shot estimators (e.g. MSMs)** 
 see Estimation scheme above. But we already have that. Here, low-level is equal to high-level. We don't need two levels.
 
-**2) updated estimators (e.g. PCA, TICA) **
+**2) updated estimators (e.g. PCA, TICA)**
 ```python
 class CovarianceEstimator
     mean """ mean vector """
