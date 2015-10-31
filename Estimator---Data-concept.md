@@ -104,16 +104,14 @@ class Estimator:
     def _estimate(self, X):
     """ conducts the estimation. Override this method to implement estimator. """
 ```
+If X can be a reference to a Reader object, we can probably keep this design. 
+Differences in handling the data (streaming vs random access) would then be handled
+inside ```_estimate```.  
 
 ### Low-level Estimator interfaces
 
-```python
-def myfunc(X):
-    """ lala
-    """
-    return X
-```
 
+### Examples
 
 ```
 Data ---> mean     ---> +--------+
