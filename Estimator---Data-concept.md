@@ -96,9 +96,10 @@ class Estimator:
 
     def estimate(self, X, **params):
     """
-    Runs estimation with data set X. Estimation parameters set in __init__ can be overridden here.
-    This function will set the parameters accordingly, and then call _estimate(X).
-    For compatibility with sklearn, Estimator also has a fit(X) function that will call to estimate(X).
+    Runs estimation with data set X. Estimation parameters set in __init__ can be
+    overridden here. This function will set the parameters accordingly, and then 
+    call _estimate(X). For compatibility with sklearn, Estimator also has a fit(X) 
+    function that will call to estimate(X).
     """
 
     def _estimate(self, X):
