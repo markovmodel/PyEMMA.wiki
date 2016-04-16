@@ -15,16 +15,15 @@ Can be mixed in to estimator or standalone.
 ### Transformers, KineticModels etc.
 All of these are subclass of Models and inherit the model I/O properties.
 
-Implementation with pickle
---------------------------
+Implementation
+--------------
+### Pickle
 We can implement object storage with the ``pickle`` or ``cpickle`` modules. 
 * ``__getstate__()`` and ``__setstate__()`` need to be overloaded in order to save/load the desired content of Estimators, Models etc.
 * Does pickle have efficient protocols (compressed and fast)? Compare to ``np.savez_compressed``
 
-Implementation with numpy
---------------------------
+### Implementation with numpy
 We can implement object storage with ``np.savez_compressed`` and ``np.load``
 
-Implementation with json
-------------------------
+### Implementation with json
 * suggested here: http://www.benfrederickson.com/dont-pickle-your-data/
