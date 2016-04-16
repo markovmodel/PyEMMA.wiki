@@ -13,4 +13,4 @@ Can be mixed in to estimator or standalone.
 * Model parameters ``get_model_params()`` and ``set_model_params()``: Estimated or set parameters of the model.
 
 ### Transformers, KineticModels etc.
-All of these are subclass of Models and 
+All of these are subclass of Models and inherit the model I/O properties.
