@@ -7,6 +7,7 @@ Object storage
 Estimators
 ----------
 * Estimation parameters ``get_params()`` and ``set_params()``: Input parameters used to construct the estimator object.
+* Estimation state ``get_state()`` and ``set_state()``: State variables set by estimation. This includes estimates that connect data and model, such as convergence information.
 
 Models
 ------
