@@ -6,7 +6,6 @@ Design concepts and brainstorming for future developments.
 
 2. Object storage
    2. Estimators [[Object Storage Estimators]]
-   3. Models [[Object Storage Models]]
 
 3. Kinetic Model Estimators
    3. Hidden Markov Models (HMMs) [[HMM]]
