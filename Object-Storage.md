@@ -15,6 +15,30 @@ Can be mixed in to estimator or standalone.
 ### Transformers, KineticModels etc.
 All of these are subclass of Models and inherit the model I/O properties.
 
+API
+---
+Estimator/Model save and load:
+```python
+    from pyemma import msm
+
+    # save parametrized estimator
+    mle = msm.estimate_markov_model([1, 0, 0, 0, 1, 1, 0], 1)
+    mle.save('msm_mle.pyemma')
+
+    # load parametrized estimator
+    mle_recovered = pyemma.load('msm_mle.pyemma')
+    mle_recovered.cktest(2)  # this works if estimation data was stored too
+
+    # save just the model
+    mle.model.save('msm.pyemma')
+
+    # load just the model
+    msm_recovered = pyemma.load('msm.pyemma')
+    print msm_recovered.stationary_distribution  # this works with model parameters alone
+```
+
+
+
 Implementation
 --------------
 ### Pickle
