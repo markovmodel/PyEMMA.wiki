@@ -6,3 +6,8 @@ Object storage
 
 Estimators
 ----------
+* Estimation parameters ``get_params()`` and ``set_params()``: Input parameters used to construct the estimator object.
+
+Models
+------
+* Model parameters ``get_model_params()`` and ``set_model_params()``: Estimated or set parameters of the model.
