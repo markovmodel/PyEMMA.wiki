@@ -4,5 +4,9 @@ Design concepts and brainstorming for future developments.
    1. Software design: [[Estimator Data design]]
    1. Efficiency: [[Estimation Data types]]
 
-2. Kinetic Model Estimators
-   2. Hidden Markov Models (HMMs) [[HMM]]
+2. Object storage
+   2. Estimators [[Object Storage Estimators]]
+   3. Models [[Object Storage Models]]
+
+3. Kinetic Model Estimators
+   3. Hidden Markov Models (HMMs) [[HMM]]
