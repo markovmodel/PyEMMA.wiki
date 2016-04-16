@@ -25,3 +25,6 @@ Implementation with numpy
 --------------------------
 We can implement object storage with ``np.savez_compressed`` and ``np.load``
 
+Implementation with json
+------------------------
+* suggested here: http://www.benfrederickson.com/dont-pickle-your-data/
